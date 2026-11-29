@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.4
+Stable tag: 1.1.14
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,14 +25,14 @@ database and nowhere else.
 
 The plugin is built for the source to be easy to read and fork. If you hit a bug
 or want to suggest a change, the code and issue tracker live at
-[github.com/wppoland/plogins-subscribe](https://github.com/wppoland/plogins-subscribe).
+[github.com/wppoland/abono](https://github.com/wppoland/abono).
 
 = Documentation and links =
 
-* **Documentation**: [plogins.com/plogins-subscribe/docs/](https://plogins.com/plogins-subscribe/docs/)
-* **Plugin page**: [plogins.com/plogins-subscribe/](https://plogins.com/plogins-subscribe/)
-* **Source code**: [github.com/wppoland/plogins-subscribe](https://github.com/wppoland/plogins-subscribe)
-* **Bug reports and feature requests**: [github.com/wppoland/plogins-subscribe/issues](https://github.com/wppoland/plogins-subscribe/issues)
+* **Documentation**: [plogins.com/abono/docs/](https://plogins.com/abono/docs/)
+* **Plugin page**: [plogins.com/abono/](https://plogins.com/abono/)
+* **Source code**: [github.com/wppoland/abono](https://github.com/wppoland/abono)
+* **Bug reports and feature requests**: [github.com/wppoland/abono/issues](https://github.com/wppoland/abono/issues)
 
 
 = What it does =
@@ -46,6 +46,33 @@ or want to suggest a change, the code and issue tracker live at
 * Keeps everything in your own database. No third-party email service is involved.
 * Ships a translation template (.pot) and removes its data on uninstall.
 * Declares HPOS compatibility and works with WooCommerce 8.0 and up.
+
+== Abono Pro ==
+
+Abono Pro is a separate paid plugin that extends Abono.
+
+Included in Abono:
+
+* Checkout checkbox
+* CSV-injection-safe export
+* Explicit GDPR consent
+* Private subscriber records
+* CSV export
+
+Abono Pro adds:
+
+* Automatic welcome email
+* Double opt-in confirmation
+* Custom fields and tags
+* Mailchimp provider sync
+* Brevo provider sync
+* Klaviyo provider sync
+
+The free edition is not a trial and its features stay available without a time limit.
+
+* **Abono Pro** - [plogins.com/abono-pro/](https://plogins.com/abono-pro/)
+* **Compare editions and pricing** - [plogins.com/abono-pro/pricing/](https://plogins.com/abono-pro/pricing/)
+* **PRO documentation** - [plogins.com/abono-pro/docs/](https://plogins.com/abono-pro/docs/)
 
 == Installation ==
 
@@ -83,8 +110,9 @@ Yes. This plugin is compatible with WordPress Multisite. Network activate it or 
 
 == Screenshots ==
 
-1. The newsletter opt-in checkbox on the WooCommerce checkout.
-2. The Subscribers list with the Export to CSV button.
+1. Newsletter opt-in checkbox at checkout.
+2. Settings under WooCommerce > Subscribe: placement, consent wording and default state.
+3. The opt-in on a phone.
 
 == External Services ==
 
@@ -95,6 +123,37 @@ Abono connects to no external services. The opt-in checkbox, the consent records
 Abono is fully translatable and ships the `abono.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
 == Changelog ==
+
+= 1.1.14 =
+* Removed an unused field from the PRO notice config that still carried old release wording.
+
+= 1.1.13 =
+* PRO notice on the settings screen: plainer wording and plain quotes in the feature cards.
+
+= 1.1.12 =
+* The PRO notice on the settings screen describes each PRO feature the way the PRO plugin ships it.
+
+= 1.1.11 =
+* Changed: an opt-in for an email that is already stored fires the new `subscribe/subscriber_exists` action instead of being dropped silently. Abono Pro 1.0.22 uses it to send a fresh confirmation link to someone who never confirmed.
+* Fix: the Subscribers screen no longer says the CSV export holds every subscriber. It holds those who opted in.
+
+= 1.1.10 =
+* Changed: the CSV export lists only people who opted in. A subscriber still waiting to confirm a double opt-in email (Abono Pro) is left out until they confirm.
+
+= 1.1.9 =
+* Plugins list shows shortcuts to the settings screens.
+
+= 1.1.8 =
+* Fixed: a personal data erasure request (Tools, Erase Personal Data) skipped subscribers in the Trash, so their email address stayed in the database until the Trash was emptied. Trashed subscribers are now erased and exported too.
+
+= 1.1.7 =
+* Fixed: the newsletter checkbox at checkout sits beside its text again on themes such as Storefront, where WooCommerce styles stacked it above the label.
+
+= 1.1.6 =
+* Fixed: deleting the plugin on a multisite network now removes its settings from every site, not only the main one.
+
+= 1.1.5 =
+* Links point at the new plogins.com address and the renamed GitHub repository.
 
 = 1.1.4 =
 * Security (low): the Subscribers screens now need the Manage WooCommerce permission, the same one the Export already asked for. Before, any Editor could open the Subscribers list under the WooCommerce menu and read every subscriber's email address.
