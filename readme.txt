@@ -122,6 +122,12 @@ Abono connects to no external services. The opt-in checkbox, the consent records
 
 Abono is fully translatable and ships the `abono.pot` template. Translations are delivered by WordPress.org language packs from translate.wordpress.org, which is where Polish, German and Spanish are being contributed; the package itself carries no compiled translation files.
 
+== Privacy ==
+
+Abono stores the email address, consent flag, source and consent time of each shopper who ticks the newsletter box at checkout as a private subscribe_subscriber post in your WordPress database, offers a CSV export to admins, registers a privacy data exporter and eraser, and sends no data off-site.
+
+Full details: [plogins.com/abono/privacy/](https://plogins.com/abono/privacy/)
+
 == Changelog ==
 
 = 1.1.14 =
