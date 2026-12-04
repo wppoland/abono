@@ -5,7 +5,7 @@ Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: woocommerce
-Stable tag: 1.1.14
+Stable tag: 1.1.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,11 +124,14 @@ Abono is fully translatable and ships the `abono.pot` template. Translations are
 
 == Privacy ==
 
-Abono stores the email address, consent flag, source and consent time of each shopper who ticks the newsletter box at checkout as a private subscribe_subscriber post in your WordPress database, offers a CSV export to admins, registers a privacy data exporter and eraser, and sends no data off-site.
+Abono stores the email address, consent flag, source and consent time of each shopper who ticks the newsletter box at checkout as a private subscribe_subscriber post in your WordPress database, offers a CSV export to admins, registers a privacy data exporter and eraser, and sends no data off-site. Deleting the plugin removes its options and every stored subscriber.
 
 Full details: [plogins.com/abono/privacy/](https://plogins.com/abono/privacy/)
 
 == Changelog ==
+
+= 1.1.15 =
+* Fixed: deleting the plugin now also deletes the stored subscribers (email, consent and source). They used to stay in the database.
 
 = 1.1.14 =
 * Removed an unused field from the PRO notice config that still carried old release wording.
