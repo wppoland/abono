@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Subscribe - Newsletter Opt-In for WooCommerce 0.1.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/abono\n"
-"POT-Creation-Date: 2026-11-28T09:19:16+00:00\n"
+"POT-Creation-Date: 2026-12-04T13:49:33+00:00\n"
 "PO-Revision-Date: 2026-06-18T15:53:02+00:00\n"
 "Last-Translator: motylanogha <szatkowski.mariusz@gmail.com>\n"
 "Language-Team: Spanish <es@li.org>\n"
@@ -328,6 +328,12 @@ msgstr "Origen de la suscripción"
 #: src/Service/SubscribePrivacyService.php:74
 msgid "Consented At"
 msgstr "Fecha de consentimiento"
+
+#. translators: %s: link to the privacy notice
+#: src/Admin/Settings.php:296
+#, php-format
+msgid "What this plugin stores and sends is described at %s."
+msgstr ""
 
 #~ msgid ""
 #~ "Export every subscriber (email, consent, source and date) to a CSV file."
