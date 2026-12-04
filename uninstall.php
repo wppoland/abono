@@ -2,10 +2,9 @@
 /**
  * Uninstall cleanup for Subscribe.
  *
- * Runs when the plugin is deleted from wp-admin. Removes the plugin's options.
- * Stored subscribers (the subscribe_subscriber custom post type) are intentionally
- * left in place: they are merchant data with recorded consent that should survive
- * a reinstall and can be removed manually if desired.
+ * Runs when the plugin is deleted from wp-admin. Removes the plugin's options
+ * and every stored subscriber (the subscribe_subscriber custom post type, which
+ * holds emails and recorded consent).
  *
  * @package Subscribe
  */
@@ -21,6 +20,21 @@ function subscribe_uninstall_site(): void
 {
     delete_option('subscribe_settings');
     delete_option('subscribe_db_version');
+
+    do {
+        $ids = get_posts([
+            'post_type'      => 'subscribe_subscriber',
+            'post_status'    => ['any', 'trash'], // 'any' skips the trash
+            'fields'         => 'ids',
+            'posts_per_page' => 100,
+            'no_found_rows'  => true,
+        ]);
+        $gone = 0;
+        foreach ($ids as $id) {
+            $gone += wp_delete_post((int) $id, true) ? 1 : 0;
+        }
+        // Stop when nothing was deleted: another plugin may veto the deletion.
+    } while ($gone > 0);
 }
 
 // Options are per site, so a network uninstall has to visit every site.
